@@ -4,9 +4,9 @@ Web de demostración para un estudio de uñas. Muestra los servicios y el flujo 
 
 ## Agenda y reservas
 
-- **OpenTurnly** es la agenda elegida para el negocio **Estetica**. El personal inicia sesión en OpenTurnly y abre **Estetica → Agenda → Lista**.
-- **Cal.com** todavía es el calendario incrustado en la web. El cambio a OpenTurnly no se ha hecho: reservar desde la web no crea automáticamente una cita en OpenTurnly.
-- El antiguo acceso web de administración y la consulta pública del listado se retiraron. No se borraron citas ni se cambió la integración con Cal.com.
+- La web incrusta la [agenda pública de OpenTurnly](https://agenda.guillers.es/estetica) del negocio **Estetica** y permite abrirla en otra pestaña.
+- El personal entra en OpenTurnly y abre **Estetica → Agenda → Lista**.
+- Ya no se carga Cal.com desde esta web ni se envía una copia de las nuevas citas al servidor de la demo. El antiguo acceso web de administración y su listado público se retiraron sin borrar citas.
 
 ## Desarrollo local
 
@@ -18,12 +18,12 @@ También se incluye `docker-compose.yml` para levantar la aplicación y PostgreS
 
 ## Estructura
 
-- `public/index.html`: página principal, catálogo e integración actual con Cal.com.
+- `public/index.html`: página principal, catálogo e agenda de OpenTurnly.
 - `public/styles.css` y `public/script.js`: estilos e interacciones de la web.
-- `server_with_db.js`: servidor Express. Mientras la web use Cal.com, conserva el guardado auxiliar de reservas confirmadas y la comprobación de salud.
+- `server_with_db.js`: servidor Express. Conserva el guardado auxiliar histórico y la comprobación de salud; la agenda incrustada no usa ese guardado.
 
 ## Despliegue
 
 El servicio `paginas_web/esteticas` de EasyPanel se actualiza automáticamente a partir de la rama `main` de este repositorio. Las variables de entorno se configuran en EasyPanel.
 
-Antes de cambiar el calendario de la web a OpenTurnly, verificá servicios, disponibilidad y recordatorios con una cita de prueba.
+Antes de abrir la demo a clientes, verificá servicios, disponibilidad y recordatorios con una cita de prueba.
