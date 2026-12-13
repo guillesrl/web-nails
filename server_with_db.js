@@ -168,50 +168,6 @@ app.get('/', (req, res) => {
   res.sendFile(__dirname + '/public/index.html');
 });
 
-// Obtener todas las reservas con paginación
-app.get('/api/reservas', async (req, res) => {
-  try {
-    const page = parseInt(req.query.page) || 1;
-    const limit = parseInt(req.query.limit) || 10;
-    const offset = (page - 1) * limit;
-
-    // Obtener conteo total (solo hoy y futuro)
-    const countResult = await pool.query(
-      "SELECT COUNT(*) FROM reservas WHERE DATE(fecha) >= CURRENT_DATE"
-    );
-    const total = parseInt(countResult.rows[0].count);
-
-    // Obtener reservas paginadas (citas de hoy y futuro)
-    // Usando DATE(fecha) para comparar solo la parte de fecha, ignorando hora
-    const result = await pool.query(
-      `SELECT * FROM reservas
-       WHERE DATE(fecha) >= CURRENT_DATE
-       ORDER BY fecha ASC
-       LIMIT $1 OFFSET $2`,
-      [limit, offset]
-    );
-
-    const totalPages = Math.ceil(total / limit);
-
-    console.log(`📋 Página ${page}/${totalPages}: ${result.rows.length} reservas (total: ${total})`);
-
-    res.json({
-      reservations: result.rows,
-      pagination: {
-        page,
-        limit,
-        total,
-        totalPages,
-        hasNext: page < totalPages,
-        hasPrev: page > 1
-      }
-    });
-  } catch (error) {
-    console.error('❌ Error obteniendo reservas:', error.message);
-    res.status(500).json({ error: 'Error fetching reservations' });
-  }
-});
-
 // Crear una nueva reserva
 app.post('/api/reservas', createLimiter, async (req, res) => {
   try {
