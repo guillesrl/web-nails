@@ -4,7 +4,7 @@ Web de demostración para un estudio de uñas. Muestra los servicios y el flujo 
 
 ## Agenda y reservas
 
-- La web incrusta la [agenda pública de OpenTurnly](https://agenda.guillers.es/estetica) del negocio **Estetica** y permite abrirla en otra pestaña.
+- El botón de reservas abre en otra pestaña la [agenda pública de OpenTurnly](https://agenda.guillers.es/estetica) del negocio **Estetica**. La versión instalada no permite mostrarla en un iframe externo.
 - El personal entra en OpenTurnly y abre **Estetica → Agenda → Lista**.
 - Ya no se carga Cal.com desde esta web ni se envía una copia de las nuevas citas al servidor de la demo. El antiguo acceso web de administración y su listado público se retiraron sin borrar citas.
 
@@ -20,7 +20,7 @@ También se incluye `docker-compose.yml` para levantar la aplicación y PostgreS
 
 - `public/index.html`: página principal, catálogo e agenda de OpenTurnly.
 - `public/styles.css` y `public/script.js`: estilos e interacciones de la web.
-- `server_with_db.js`: servidor Express. Conserva el guardado auxiliar histórico y la comprobación de salud; la agenda incrustada no usa ese guardado.
+- `server_with_db.js`: servidor Express. Conserva el guardado auxiliar histórico y la comprobación de salud; OpenTurnly no usa ese guardado.
 
 ## Despliegue
 
